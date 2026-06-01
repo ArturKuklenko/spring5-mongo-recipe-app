@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,8 +39,12 @@ public class RecipeBootstrap implements ApplicationListener<ContextRefreshedEven
     public void onApplicationEvent(ContextRefreshedEvent event) {
         loadCategories();
         loadUom();
-        recipeRepository.saveAll(getRecipes());
-        log.debug("Loading Bootstrap Data");
+        try {
+            recipeRepository.saveAll(getRecipes());
+            log.debug("Loading Bootstrap Data");
+        } catch (Exception e) {
+            log.debug(Arrays.toString(e.getStackTrace()));
+        }
     }
 
     private void loadCategories(){
